@@ -1,0 +1,225 @@
+/* Featured.css */
+.featured-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f8f9fa;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+.featured-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: #333;
+  text-align: center;
+}
+
+/* Slider Container */
+.slider-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.slider-content {
+  overflow: hidden;
+  width: 100%;
+  padding: 0 40px;
+}
+
+.slider-items {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slider-items.animating {
+  transition: transform 0.5s ease-in-out;
+}
+
+/* Slider Item */
+.slider-item {
+  flex: 0 0 calc(25% - 15px); /* 4 items per slide on desktop */
+  max-width: calc(25% - 15px);
+  box-sizing: border-box;
+}
+
+.slider-link {
+  display: block;
+  text-decoration: none;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.slider-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.slider-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.slider-link:hover .slider-image {
+  transform: scale(1.05);
+}
+
+/* Navigation Buttons */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #333;
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.slider-btn:hover {
+  background: #f0f0f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.slider-btn-prev {
+  left: 0;
+}
+
+.slider-btn-next {
+  right: 0;
+}
+
+.slider-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dots Navigation */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #ccc;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.slider-dot:hover {
+  background: #999;
+}
+
+.slider-dot.active {
+  background: #333;
+  width: 30px;
+  border-radius: 6px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .slider-item {
+    flex: 0 0 calc(33.333% - 13.33px); /* 3 items per slide */
+    max-width: calc(33.333% - 13.33px);
+  }
+}
+
+@media (max-width: 992px) {
+  .featured-title {
+    font-size: 1.75rem;
+  }
+  
+  .slider-item {
+    flex: 0 0 calc(50% - 10px); /* 2 items per slide */
+    max-width: calc(50% - 10px);
+  }
+  
+  .slider-image {
+    height: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .slider-container {
+    padding: 0 20px;
+  }
+  
+  .slider-content {
+    padding: 0 20px;
+  }
+  
+  .slider-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+  }
+  
+  .slider-btn-prev {
+    left: 5px;
+  }
+  
+  .slider-btn-next {
+    right: 5px;
+  }
+}
+
+@media (max-width: 576px) {
+  .featured-container {
+    padding: 30px 0;
+  }
+  
+  .featured-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .slider-item {
+    flex: 0 0 100%; /* 1 item per slide */
+    max-width: 100%;
+  }
+  
+  .slider-image {
+    height: 140px;
+  }
+  
+  .slider-btn {
+    display: none; /* Hide buttons on mobile */
+  }
+  
+  .slider-content {
+    padding: 0;
+  }
+  
+  .slider-dots {
+    margin-top: 20px;
+  }
+}
