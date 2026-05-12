@@ -22,11 +22,11 @@ const ChatBotWidget = () => {
       if (chatButtonRef.current && chatButtonRef.current.contains(event.target)) {
         return;
       }
-      
+
       // Close if clicking outside chat popup
       if (
-        open && 
-        chatPopupRef.current && 
+        open &&
+        chatPopupRef.current &&
         !chatPopupRef.current.contains(event.target)
       ) {
         setOpen(false);
@@ -35,7 +35,7 @@ const ChatBotWidget = () => {
 
     // Add event listener
     document.addEventListener("mousedown", handleClickOutside);
-    
+
     // Cleanup
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -111,8 +111,8 @@ const ChatBotWidget = () => {
               </div>
               <span
                 onClick={() => setOpen(false)}
-                style={{ 
-                  cursor: "pointer", 
+                style={{
+                  cursor: "pointer",
                   fontSize: "20px",
                   width: "30px",
                   height: "30px",
@@ -132,7 +132,7 @@ const ChatBotWidget = () => {
           </div>
 
           {/* Chat Body */}
-          <div style={{ 
+          <div style={{
             height: "calc(100% - 70px)",
             background: "#fff",
             padding: "24px",
@@ -253,14 +253,14 @@ const ChatBotWidget = () => {
                 alignItems: "center",
                 padding: "0 16px"
               }}
-              onFocus={e => {
-                e.currentTarget.style.borderColor = "#667eea";
-                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(102, 126, 234, 0.1)";
-              }}
-              onBlur={e => {
-                e.currentTarget.style.borderColor = "#e2e8f0";
-                e.currentTarget.style.boxShadow = "none";
-              }}
+                onFocus={e => {
+                  e.currentTarget.style.borderColor = "#667eea";
+                  e.currentTarget.style.boxShadow = "0 0 0 3px rgba(102, 126, 234, 0.1)";
+                }}
+                onBlur={e => {
+                  e.currentTarget.style.borderColor = "#e2e8f0";
+                  e.currentTarget.style.boxShadow = "none";
+                }}
               >
                 <input
                   type="text"
@@ -328,65 +328,8 @@ const ChatBotWidget = () => {
           fontFamily: "'Inter', -apple-system, sans-serif"
         }}
       >
-        {/* Hint Text */}
-        {showHint && !open && (
-          <div
-            style={{
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-              color: "#fff",
-              padding: "12px 16px",
-              borderRadius: "16px",
-              boxShadow: "0 10px 25px rgba(102, 126, 234, 0.4)",
-              marginBottom: "12px",
-              fontSize: "14px",
-              fontWeight: "600",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              animation: "fadeIn 0.3s ease-out, floatHint 3s ease-in-out infinite",
-              cursor: "pointer",
-              position: "relative"
-            }}
-            onClick={() => setShowHint(false)}
-          >
-            {/* Arrow pointer */}
-            <div style={{
-              position: "absolute",
-              bottom: "-8px",
-              right: "20px",
-              width: "0",
-              height: "0",
-              borderLeft: "8px solid transparent",
-              borderRight: "8px solid transparent",
-              borderTop: "8px solid #764ba2"
-            }} />
-            
-            <div style={{
-              width: "24px",
-              height: "24px",
-              background: "rgba(255,255,255,0.2)",
-              borderRadius: "50%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "14px"
-            }}>
-              💬
-            </div>
-            <span>Need help? Chat with us!</span>
-            <span style={{ 
-              marginLeft: "auto", 
-              opacity: 0.8, 
-              fontSize: "18px",
-              transition: "all 0.2s"
-            }}
-            onMouseEnter={e => e.target.style.opacity = "1"}
-            onMouseLeave={e => e.target.style.opacity = "0.8"}
-            >
-              ×
-            </span>
-          </div>
-        )}
+
+
 
         {/* Chat Circle */}
         <div
@@ -431,7 +374,7 @@ const ChatBotWidget = () => {
               animation: "pulse 2s infinite"
             }}
           />
-          
+
           {/* Chat Icon */}
           <div style={{
             width: "44px",
@@ -445,10 +388,10 @@ const ChatBotWidget = () => {
             transition: "transform 0.3s"
           }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="white"/>
+              <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="white" />
             </svg>
           </div>
-          
+
           {/* Notification Badge */}
           <div style={{
             position: "absolute",

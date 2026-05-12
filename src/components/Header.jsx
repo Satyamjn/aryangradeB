@@ -1,391 +1,45 @@
-// import React, { useEffect, useRef, useState } from 'react'
-// import { Link, useLocation, useNavigate } from 'react-router-dom'
-// import CartModal from './CartModal';
-
-// const Header = () => {
-//   const navigate = useNavigate();
-
-// const location = useLocation();
-//   const [showCart, setShowCart] = useState(false);
-
-//   const dropdownRef = useRef(null);
-
-//   const [token, setToken] = useState(null);
-//   const [open, setOpen] = useState(false);
-
-//   useEffect(() => {
-//   setToken(localStorage.getItem("token"));
-// }, [location.pathname]);
-
-//   // 🔸 Token get from localStorage
-// useEffect(() => {
-//   const syncToken = () => {
-//     setToken(localStorage.getItem("token"));
-//   };
-
-//   // initial load
-//   syncToken();
-
-//   // jab localStorage change ho
-//   window.addEventListener("storage", syncToken);
-
-//   return () => window.removeEventListener("storage", syncToken);
-// }, []);
 
 
-// useEffect(() => {
-//   const handleClickOutside = (e) => {
-//     if (
-//       dropdownRef.current &&
-//       !dropdownRef.current.contains(e.target)
-//     ) {
-//       setOpen(false);
-//     }
-//   };
-
-//   document.addEventListener("click", handleClickOutside);
-
-//   return () => {
-//     document.removeEventListener("click", handleClickOutside);
-//   };
-// }, []);
-
-
-//   const logout = () => {
-//     localStorage.removeItem("token");
-//     setToken(null);
-//     navigate("/login");
-//   };
-
-//   return (
-//     <div className="header spectre fixed" style={{
-//       backgroundColor: "#000000",
-//       height: "60px"
-//     }}>
-//       <header className="navbar container" style={{
-//         minHeight: "40px",
-//         height: "40px"
-//       }}>
-//         <div id="navbar-section-btn">
-//           <a
-//             href="javascript:void(0);"
-//             amplitude-event="navbar_link_tapped_user_landing_page"
-//             amplitude-payload='{"custom_domain": "www.xyz.com","button":"cart"}'
-//             className="nav-link badge cartBtn mr-2"
-//             data-badge={0}
-//           >
-//             <i className="material-icons">shopping_cart</i>
-//           </a>
-//           <a
-//             className="btn btn-link btn-action ml-2"
-//             id="header-collapse-btn"
-//             href="javascript:void(0);"
-//           >
-//             <i className="icon-menu material-icons">menu</i>
-//           </a>
-//         </div>
-//         <section className="navbar-section" style={{ minHeight: "40px" }}>
-//           <Link
-//             to="/"
-//             amplitude-event="navbar_link_tapped_user_landing_page"
-//             amplitude-payload='{"custom_domain":"www.xyz.com","button":"profile_logo"}'
-//           >
-//             <img
-//               alt="logo"
-//               src="assets/logos.png"
-//               style={{ height: "50px" }}
-//             />
-//           </Link>
-//         </section>
-//         <section className="navbar-section hide-md">
-//           <form
-//             className="input-group p-0 relative"
-
-//             style={{ width: "100%", background: "transparent" }}
-//           >
-//             <div className="input-group" style={{ width: "100%" }}>
-//               <input
-//                 type="text"
-//                 name="query"
-//                 defaultValue=""
-//                 className="form-input input-lg searchTxtBox"
-//                 placeholder="Search"
-//                 style={{ height: "35px" }}
-//               />
-//               <button type="submit" className="btn btn-link">
-//                 <i className="fa-regular fa-magnifying-glass" />
-//               </button>
-//             </div>
-//           </form>
-//         </section>
-//         <section className="navbar-section menu-links" style={{ background: "black" }}>
-//           <Link
-//             to="/blog"
-//             className="nav-link"
-//             data-id="blog"
-//             style={{ padding: "8px 12px" }}
-//           >
-//             Blog
-//           </Link>
-
-//           <Link
-//             to="/popularCourses"
-//             className="nav-link"
-//             data-id="c4rur26wi"
-//             style={{ padding: "8px 12px" }}
-//           >
-//             Popular Courses
-//           </Link>
-
-//           <Link
-//             to="/Stockmarketcourses"
-//             className="nav-link"
-//             data-id="c4rur26wi"
-//             style={{ padding: "8px 12px" }}
-//           >
-//             Stock Market Courses
-//           </Link>
-
-//           <Link
-//             to="/Membership"
-//             className="nav-link"
-//             data-id="c4rur26wi"
-//             style={{ padding: "8px 12px" }}
-//           >
-//             Membership
-//           </Link>
-
-//           <Link
-//             to="/hindicources"
-//             className="nav-link"
-//             data-id="c4rur26wi"
-//             style={{ padding: "8px 12px" }} // सिर्फ यही बदलाव करें
-//           >
-//             हिंदी कोर्सेस
-//           </Link>
-
-//           <>
-//       {/* CART ICON */}
-//       <Link
-//         to="#"
-//         className="nav-link badge cartBtn hide-md"
-//         data-badge={1}
-//         onClick={(e) => {
-//           e.preventDefault(); // page reload stop
-//           setShowCart(true);
-//         }}
-//         style={{ cursor: "pointer" }}
-//       >
-//         <i className="fa-regular fa-cart-shopping" />
-//       </Link>
-
-//       {/* CART MODAL */}
-//       <CartModal
-//         show={showCart}
-//         onClose={() => setShowCart(false)}
-//       />
-//     </>
-
-//           {/* 🔐 AUTH SECTION */}
-//       {token ? (
-//   <div ref={dropdownRef} style={{ position: "relative", marginLeft: "12px" }}>
-//     {/* PROFILE ICON */}
-//     <div
-//       onClick={() => setOpen(!open)}
-//       style={{
-//         display: "flex",
-//         alignItems: "center",
-//         cursor: "pointer",
-//         color: "#fff",
-//         gap: "6px",
-//       }}
-//     >
-//       <img
-//      src="https://i.pravatar.cc/150?img=12" 
-//         alt="profile"
-//         style={{
-//           width: "32px",
-//           height: "32px",
-//           borderRadius: "50%",
-//         }}
-//       />
-//       <i className="material-icons">arrow_drop_down</i>
-//     </div>
-
-//     {/* 🔽 DROPDOWN */}
-//     {open && (
-//       <div
-//         style={{
-//           position: "absolute",
-//           top: "52px",
-//           right: 0,
-//           width: "220px",
-//           background: "#ffffff",
-//           borderRadius: "10px",
-//           boxShadow: "0 12px 30px rgba(0,0,0,0.18)",
-//           overflow: "hidden",
-//           zIndex: 1000,
-//           animation: "fadeSlide 0.2s ease",
-//         }}
-//       >
-//         {/* 👤 USER INFO */}
-//         <div
-//           style={{
-//             padding: "14px",
-//             borderBottom: "1px solid #eee",
-//             display: "flex",
-//             alignItems: "center",
-//             gap: "10px",
-//           }}
-//         >
-//           <img
-//             src="https://i.pravatar.cc/150?img=12" 
-//             alt="user"
-//             style={{ width: "38px", height: "38px", borderRadius: "50%" }}
-//           />
-//           <div>
-//             <div style={{ fontWeight: "600", fontSize: "14px", color: "#000" }}>
-//               Welcome 👋
-//             </div>
-//             <div style={{ fontSize: "12px", color: "#000" }}>
-//               View your account
-//             </div>
-//           </div>
-//         </div>
-
-//         {/* 🔗 LINKS - INLINE STYLE LAGA DIYA */}
-//        {/* <Link
-//   to="/purchases"
-//   style={{
-//     color: "#000",
-//     WebkitTextFillColor: "#000",
-//     padding: "12px 16px",
-//     textDecoration: "none",
-//     display: "block",
-//     fontSize: "14px",
-//     borderBottom: "1px solid #f0f0f0",
-//     transition: "background-color 0.2s",
-//   }}
-//   onMouseEnter={(e) => {
-//     e.currentTarget.style.backgroundColor = "#f5f5f5";
-//     e.currentTarget.style.color = "#000";
-//     e.currentTarget.style.WebkitTextFillColor = "#000";
-//   }}
-//   onMouseLeave={(e) => {
-//     e.currentTarget.style.backgroundColor = "transparent";
-//     e.currentTarget.style.color = "#000";
-//     e.currentTarget.style.WebkitTextFillColor = "#000";
-//   }}
-// >
-//   🛒 My Purchases
-// </Link> */}
-
-
-//     <Link 
-//   to="/profile"
-//   style={{
-//     color: "#000",
-//     WebkitTextFillColor: "#000",
-//     padding: "12px 16px",
-//     textDecoration: "none",
-//     display: "block",
-//     fontSize: "14px",
-//     borderBottom: "1px solid #f0f0f0",
-//     transition: "background-color 0.2s",
-//   }}
-//    onClick={() => setOpen(false)}
-//   onMouseEnter={(e) => {
-//     e.currentTarget.style.backgroundColor = "#f5f5f5";
-//     e.currentTarget.style.color = "#000";
-//     e.currentTarget.style.WebkitTextFillColor = "#000";
-//   }}
-//   onMouseLeave={(e) => {
-//     e.currentTarget.style.backgroundColor = "transparent";
-//     e.currentTarget.style.color = "#000";
-//     e.currentTarget.style.WebkitTextFillColor = "#000";
-//   }}
-// >
-//   👤 My Profile
-// </Link>
-
-
-//         <div
-//           onClick={logout}
-//           style={{
-//             color: "#000",
-//             padding: "12px 16px",
-//             textDecoration: "none",
-//             display: "block",
-//             fontSize: "14px",
-//             cursor: "pointer",
-//             transition: "background-color 0.2s"
-//           }}
-//           onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#f5f5f5"}
-//           onMouseLeave={(e) => e.currentTarget.style.backgroundColor = "transparent"}
-//         >
-//           🚪 Log Out
-//         </div>
-//       </div>
-//     )}
-//   </div>
-// ) : (
-//   <Link
-//     to="/login"
-//     className="btn btn-primary loginBtn"
-//     style={{ 
-//       padding: "12px 20px",
-//       color: "#fff"  // Yeh white hi rahega
-//     }}
-//   >
-//     Login
-//   </Link>
-// )}
-
-//         </section>
-//       </header>
-//     </div>
-//   )
-// }
-
-// export default Header
-
-
-
-
-
-
-
-
-// ===
-
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import CartModal from "./CartModal";
+import { UserContext } from "../context/UserContext";
+import { useCart } from "../context/CartContext";
 
 const Header = () => {
+  const { adminImage } = useContext(UserContext);
+const { cartCount } = useCart();
+const { fetchCartCount } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [isMobile, setIsMobile] = useState(false);
 
   const [open, setOpen] = useState(false);
   const [token, setToken] = useState(null);
   const [showCart, setShowCart] = useState(false);
 
   const dropdownRef = useRef(null);
+
+  // Responsive breakpoint check
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 992); // Increased breakpoint for better responsiveness
+    };
+
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) {
+      checkMobile();
+      if (window.innerWidth > 992) {
         setMobileMenu(false);
       }
     };
 
+    checkMobile(); // Initial check
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  /* ===== TOKEN SYNC (same as old header) ===== */
+  /* ===== TOKEN SYNC ===== */
   useEffect(() => {
     setToken(localStorage.getItem("token"));
   }, [location.pathname]);
@@ -415,6 +69,7 @@ const Header = () => {
   const logout = () => {
     localStorage.removeItem("token");
     setToken(null);
+ fetchCartCount(); 
     navigate("/login");
   };
 
@@ -426,159 +81,207 @@ const Header = () => {
         position: "sticky",
         top: 0,
         zIndex: 999,
+        width: "100%",
       }}
     >
-
       <div
         className="container-fluid d-flex align-items-center"
         style={{
-          height: "64px",
-paddingLeft: isMobile ? "16px" : "80px",
-          paddingRight: "24px",
+          height: "auto",
+          minHeight: "64px",
+          padding: "clamp(8px, 1.5vw, 10px) clamp(12px, 3vw, 40px)",
+
+          flexWrap: "wrap",
         }}
       >
         {/* LOGO */}
-        <div className="d-flex align-items-center me-4">
+        <div
+          className="d-flex align-items-center"
+          style={{
+            flex: "0 0 auto",
+            marginRight: "clamp(10px, 2vw, 16px)"
+          }}
+        >
           <Link to="/">
-            <img src="assets/logos.png" alt="Logo" style={{ height: "56px" }} />
+            <img
+              src="assets/logos.png"
+              alt="Logo"
+              style={{
+                height: "clamp(40px, 5vw, 56px)",
+                width: "auto",
+                maxWidth: "100%"
+              }}
+            />
           </Link>
         </div>
 
-        {/* SEARCH */}
-     {/* SEARCH (Desktop only) */}
-{!isMobile && (
-  <div className="me-4" style={{ width: "320px" }}>
-    <div
-      className="d-flex align-items-center"
-      style={{
-        background: "#fff",
-        borderRadius: "6px",
-        height: "38px",
-        padding: "0 12px",
-      }}
-    >
-      <input
-        placeholder="Search"
-        style={{
-          border: "none",
-          outline: "none",
-          width: "100%",
-          fontSize: "14px",
-        }}
-      />
-      <i className="fa-solid fa-magnifying-glass text-muted"></i>
-    </div>
-  </div>
-)}
- 
-
-        {/* LINKS (UI SAME) */}
-        {/* LINKS (UI SAME) */}
+        {/* SEARCH (Desktop only) */}
         {!isMobile && (
           <div
-            className="d-flex align-items-center gap-4"
-            style={{ marginLeft: "460px" }}
+            className="me-4"
+            style={{
+              flex: "1 1 auto",
+              maxWidth: "min(100%, 400px)",
+              minWidth: "200px"
+            }}
+          >
+            <div
+              className="d-flex align-items-center"
+              style={{
+                background: "#fff",
+                borderRadius: "6px",
+                height: "clamp(36px, 4vw, 42px)",
+                padding: "0 clamp(8px, 1vw, 12px)",
+              }}
+            >
+              <input
+                placeholder="Search"
+                style={{
+                  border: "none",
+                  outline: "none",
+                  width: "100%",
+                  fontSize: "clamp(13px, 1.5vw, 14px)",
+                  background: "transparent",
+                }}
+              />
+              <i className="fa-solid fa-magnifying-glass text-muted"></i>
+            </div>
+          </div>
+        )}
+
+        {/* LINKS (Desktop) */}
+        {!isMobile && (
+          <div
+            className="d-flex align-items-center"
+            style={{
+              flex: "1 1 auto",
+              justifyContent: "flex-end",
+              gap: "clamp(16px, 2vw, 24px)",
+              marginLeft: "auto",
+              marginRight: "clamp(16px, 2vw, 24px)"
+            }}
           >
             <Link to="/blog" style={navStyle}>Blog</Link>
             <Link to="/popularCourses" style={navStyle}>
               Popular Courses
             </Link>
-            {/* <Link to="/Stockmarketcourses" style={navStyle}>
-              Stock Market Courses
-            </Link> */}
-
             <Link to="/Membership" style={navStyle}>
               Membership
             </Link>
-
-            {/* <Link to="/hindicources" style={navStyle}>
-              हिंदी कोर्सेस
-            </Link> */}
-
-
           </div>
         )}
-  {isMobile && mobileMenu && (
-  <div
-    style={{
-      position: "absolute",
-      top: "64px",
-      left: 0,
-      width: "100%",
-      background: "#000",
-      padding: "16px 20px",
-      borderTop: "1px solid #222",
-      zIndex: 998,
-    }}
-  >
-    {[
-      { to: "/blog", label: "Blog" },
-      { to: "/popularCourses", label: "Popular Courses" },
-      // { to: "/Stockmarketcourses", label: "Stock Market Courses" },
-      { to: "/Membership", label: "Membership" },
-      // { to: "/hindicources", label: "हिंदी कोर्सेस" },
 
-      // 👇 auth based items
-      ...(token
-        ? [
-            { to: "/profile", label: "Profile" },
-            { to: "/", label: "Logout", isLogout: true },
-          ]
-        : []),
-    ].map((item) =>
-      item.isLogout ? (
-        <div
-          key="logout"
-          onClick={() => {
-            logout();
-            setMobileMenu(false);
-          }}
-          style={{
-            color: "#fff",
-            padding: "12px 0",
-            cursor: "pointer",
-            fontSize: "15px",
-            borderBottom: "1px solid #222",
-          }}
-        >
-          Logout
-        </div>
-      ) : (
-        <Link
-          key={item.to}
-          to={item.to}
-          onClick={() => setMobileMenu(false)}
-          style={{
-            display: "block",
-            color: "#fff",
-            padding: "12px 0",
-            textDecoration: "none",
-            fontSize: "15px",
-            borderBottom: "1px solid #222",
-          }}
-        >
-          {item.label}
-        </Link>
-      )
-    )}
-  </div>
-)}
-
-
+        {/* Mobile Menu Overlay */}
+        {isMobile && mobileMenu && (
+          <div
+            style={{
+              position: "fixed",
+              top: "64px",
+              left: 0,
+              width: "100%",
+              height: "calc(100vh - 64px)",
+              background: "#000",
+              padding: "clamp(16px, 4vw, 24px)",
+              overflowY: "auto",
+              zIndex: 998,
+            }}
+          >
+            {[
+              { to: "/blog", label: "Blog" },
+              { to: "/popularCourses", label: "Popular Courses" },
+              { to: "/Membership", label: "Membership" },
+              ...(token
+                ? [
+                  { to: "/profile", label: "Profile" },
+                  { to: "/", label: "Logout", isLogout: true },
+                ]
+                : []),
+            ].map((item) =>
+              item.isLogout ? (
+                <div
+                  key="logout"
+                  onClick={() => {
+                    logout();
+                    setMobileMenu(false);
+                  }}
+                  style={{
+                    color: "#fff",
+                    padding: "clamp(12px, 3vw, 16px) 0",
+                    cursor: "pointer",
+                    fontSize: "clamp(14px, 4vw, 16px)",
+                    borderBottom: "1px solid #222",
+                  }}
+                >
+                  Logout
+                </div>
+              ) : (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenu(false)}
+                  style={{
+                    display: "block",
+                    color: "#fff",
+                    padding: "clamp(12px, 3vw, 16px) 0",
+                    textDecoration: "none",
+                    fontSize: "clamp(14px, 4vw, 16px)",
+                    borderBottom: "1px solid #222",
+                  }}
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
+          </div>
+        )}
 
         {/* RIGHT SECTION */}
-        <div className="ms-auto d-flex align-items-center gap-3">
-         
+        <div
+          className="d-flex align-items-center"
+          style={{
+            gap: "clamp(12px, 2vw, 16px)",
+            flex: "0 0 auto"
+          }}
+        >
           {/* CART */}
-          <i
-            className="fa-solid fa-cart-shopping"
-            style={{
-              color: "#fff",
-              fontSize: "18px",
-              cursor: "pointer",
-            }}
-            onClick={() => setShowCart(true)}
-          />
+          <div
+  style={{
+    position: "relative",
+    cursor: "pointer",
+  }}
+  onClick={() => setShowCart(true)}
+>
+  <i
+    className="fa-solid fa-cart-shopping"
+    style={{
+      color: "#fff",
+      fontSize: "clamp(16px, 2vw, 18px)",
+    }}
+  />
+
+  {cartCount > 0 && (
+    <span
+      style={{
+        position: "absolute",
+        top: "-6px",
+        right: "-8px",
+        background: "#ef4444",
+        color: "#fff",
+        fontSize: "11px",
+        fontWeight: "700",
+        width: "18px",
+        height: "18px",
+        borderRadius: "50%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      {cartCount}
+    </span>
+  )}
+</div>
+
 
           <CartModal show={showCart} onClose={() => setShowCart(false)} />
 
@@ -586,16 +289,21 @@ paddingLeft: isMobile ? "16px" : "80px",
           {token ? (
             <div ref={dropdownRef} style={{ position: "relative" }}>
               <img
-                src="https://i.pravatar.cc/100?img=12"
+                src={
+                  adminImage ||
+                  "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                }
                 alt="profile"
                 onClick={() => setOpen(!open)}
                 style={{
-                  width: "32px",
-                  height: "32px",
+                  width: "clamp(28px, 4vw, 36px)",
+                  height: "clamp(28px, 4vw, 36px)",
                   borderRadius: "50%",
                   cursor: "pointer",
+                  objectFit: "cover"
                 }}
               />
+
 
               {open && (
                 <div
@@ -603,7 +311,7 @@ paddingLeft: isMobile ? "16px" : "80px",
                     position: "absolute",
                     top: "52px",
                     right: 0,
-                    width: "220px",
+                    width: "min(90vw, 280px)",
                     background: "#ffffff",
                     borderRadius: "10px",
                     boxShadow: "0 12px 30px rgba(0,0,0,0.18)",
@@ -615,40 +323,53 @@ paddingLeft: isMobile ? "16px" : "80px",
                   {/* 👤 USER INFO */}
                   <div
                     style={{
-                      padding: "14px",
+                      padding: "clamp(12px, 2vw, 16px)",
                       borderBottom: "1px solid #eee",
                       display: "flex",
                       alignItems: "center",
-                      gap: "10px",
+                      gap: "clamp(8px, 1.5vw, 12px)",
                     }}
                   >
                     <img
-                      src="https://i.pravatar.cc/150?img=12"
+                      src={
+                        adminImage ||
+                        "https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                      }
                       alt="user"
-                      style={{ width: "38px", height: "38px", borderRadius: "50%" }}
+                      style={{
+                        width: "clamp(32px, 5vw, 40px)",
+                        height: "clamp(32px, 5vw, 40px)",
+                        borderRadius: "50%",
+                        objectFit: "cover"
+                      }}
                     />
+
                     <div>
-                      <div style={{ fontWeight: "600", fontSize: "14px", color: "#000" }}>
+                      <div style={{
+                        fontWeight: "600",
+                        fontSize: "clamp(13px, 1.5vw, 15px)",
+                        color: "#000"
+                      }}>
                         Welcome 👋
                       </div>
-                      <div style={{ fontSize: "12px", color: "#000" }}>
+                      <div style={{
+                        fontSize: "clamp(11px, 1.2vw, 13px)",
+                        color: "#000"
+                      }}>
                         View your account
                       </div>
                     </div>
                   </div>
-
-                
-
 
                   <Link
                     to="/profile"
                     style={{
                       color: "#000",
                       WebkitTextFillColor: "#000",
-                      padding: "12px 16px",
+                      padding: "clamp(10px, 2vw, 14px) clamp(12px, 2vw, 16px)",
                       textDecoration: "none",
                       display: "block",
-                      fontSize: "14px",
+                      fontSize: "clamp(13px, 1.5vw, 15px)",
                       borderBottom: "1px solid #f0f0f0",
                       transition: "background-color 0.2s",
                     }}
@@ -667,15 +388,14 @@ paddingLeft: isMobile ? "16px" : "80px",
                     👤 My Profile
                   </Link>
 
-
                   <div
                     onClick={logout}
                     style={{
                       color: "#000",
-                      padding: "12px 16px",
+                      padding: "clamp(10px, 2vw, 14px) clamp(12px, 2vw, 16px)",
                       textDecoration: "none",
                       display: "block",
-                      fontSize: "14px",
+                      fontSize: "clamp(13px, 1.5vw, 15px)",
                       cursor: "pointer",
                       transition: "background-color 0.2s"
                     }}
@@ -694,46 +414,48 @@ paddingLeft: isMobile ? "16px" : "80px",
                 display: "inline-block",
                 background: "#5b5de6",
                 color: "#fff",
-                padding: "14px 48px",
-                fontSize: "14px",
+                padding: "clamp(10px, 2vw, 14px) clamp(24px, 6vw, 48px)",
+                fontSize: "clamp(13px, 1.5vw, 15px)",
                 fontWeight: "500",
                 borderRadius: "2px",
                 textDecoration: "none",
                 lineHeight: "1",
+                whiteSpace: "nowrap",
+                minWidth: "fit-content"
               }}
             >
               Login
             </Link>
-
           )}
-            {isMobile && (
-    <div
-      onClick={() => setMobileMenu(!mobileMenu)}
-      style={{
-        color: "#fff",
-        fontSize: "26px",
-        cursor: "pointer",
-        marginRight: "12px",
-      }}
-    >
-      ☰
-    </div>
-  )}
+
+          {/* MOBILE HAMBURGER MENU */}
+          {isMobile && (
+            <div
+              onClick={() => setMobileMenu(!mobileMenu)}
+              style={{
+                color: "#fff",
+                fontSize: "clamp(22px, 4vw, 28px)",
+                cursor: "pointer",
+                marginLeft: "clamp(138px, 2vw, 12px)",
+              }}
+            >
+              ☰
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 };
 
-/* ===== STYLES (UI SAME) ===== */
+/* ===== RESPONSIVE STYLES ===== */
 const navStyle = {
   color: "#fff",
-  fontSize: "14px",
+  fontSize: "clamp(13px, 1.5vw, 15px)",
   fontWeight: "500",
   textDecoration: "none",
   whiteSpace: "nowrap",
+  transition: "opacity 0.2s",
 };
-
-
 
 export default Header;

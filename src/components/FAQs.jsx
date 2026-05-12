@@ -1,38 +1,44 @@
-import React, { useState } from "react";
-
-const faqs = [
-  {
-    q: "What is the validity of the courses?",
-    a: "The courses come with lifetime access unless otherwise specified. You can learn at your own pace without any expiry."
-  },
-  {
-    q: "Are the courses refundable?",
-    a: "Once purchased, courses are generally non-refundable. Please refer to our refund policy for detailed terms."
-  },
-  {
-    q: "Can I switch my course version (Android/iOS ↔ Windows/Mac)?",
-    a: "Yes, you can switch your course version by contacting our support team, subject to platform compatibility."
-  },
-  {
-    q: "Will I get updates if the course content is revised?",
-    a: "Yes, all enrolled students receive updated content whenever the course is revised or enhanced."
-  },
-  {
-    q: "Can I access the courses on multiple devices?",
-    a: "You can access your courses on multiple devices, but simultaneous logins may be restricted for security reasons."
-  },
-];
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 
 const FAQs = () => {
+  const [faqs, setFaqs] = useState([]);
   const [openIndex, setOpenIndex] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchFaqs();
+  }, []);
+
+  const fetchFaqs = async () => {
+    try {
+      const res = await axios.get(
+        "http://157.66.191.24:3031/api/website/getFaqs",
+       
+      );
+
+      if (res.data?.success) {
+        setFaqs(res.data.data);
+      }
+    } catch (error) {
+      console.error("FAQ fetch error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div style={{ textAlign: "center", padding: "80px" }}>
+        Loading FAQs...
+      </div>
+    );
+  }
 
   return (
     <div
       className="container"
-      style={{
-        paddingTop: "70px",
-        paddingBottom: "70px",
-      }}
+      style={{ paddingTop: "70px", paddingBottom: "150px" }}
     >
       {/* TITLE */}
       <h2
@@ -50,7 +56,7 @@ const FAQs = () => {
       <div style={{ maxWidth: "900px", margin: "0 auto" }}>
         {faqs.map((item, index) => (
           <div
-            key={index}
+            key={item._id}
             style={{
               background: "#fff",
               borderRadius: "10px",
@@ -75,14 +81,9 @@ const FAQs = () => {
               }}
             >
               <span>
-                {index + 1}. {item.q}
+                {index + 1}. {item.question}
               </span>
-              <span
-                style={{
-                  fontSize: "22px",
-                  fontWeight: "700",
-                }}
-              >
+              <span style={{ fontSize: "22px", fontWeight: "700" }}>
                 {openIndex === index ? "−" : "+"}
               </span>
             </div>
@@ -97,7 +98,7 @@ const FAQs = () => {
                   color: "#333",
                 }}
               >
-                {item.a}
+                {item.answer}
               </div>
             )}
           </div>

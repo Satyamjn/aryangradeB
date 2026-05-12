@@ -1,0 +1,165 @@
+/* Custom CSS for Video Carousel */
+
+/* Modal overlay */
+.modal-overlay {
+  z-index: 9999;
+}
+
+/* Close button */
+.btn-close-modal {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  transition: all 0.3s;
+}
+
+.btn-close-modal:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Modal content container */
+.modal-content-container {
+  max-width: 1400px;
+}
+
+/* Responsive height for modal */
+@media (min-width: 992px) {
+  .h-lg-85 {
+    height: 85vh !important;
+  }
+}
+
+/* Quality and Caption buttons */
+.btn-quality, .btn-caption {
+  background: rgba(0, 0, 0, 0.8) !important;
+  padding: 8px 16px !important;
+}
+
+.btn-quality:hover, .btn-caption:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Quality and Caption menus */
+.quality-menu, .caption-menu {
+  min-width: 120px;
+  z-index: 1000;
+}
+
+.btn-quality-option:hover, .btn-caption-option:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Comments section */
+.comments-container {
+  max-height: 400px;
+}
+
+/* Mobile responsive comments */
+@media (max-width: 768px) {
+  .comments-container {
+    max-height: 260px;
+  }
+  
+  .modal-content-container {
+    height: 100vh !important;
+  }
+  
+  .border-lg-start {
+    border-left: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Font sizes for better mobile display */
+.fs-10 {
+  font-size: 10px !important;
+}
+
+.fs-12 {
+  font-size: 12px !important;
+}
+
+.fs-14 {
+  font-size: 14px !important;
+}
+
+/* Text colors */
+.text-gray {
+  color: #aaa !important;
+}
+
+.text-light {
+  color: #ddd !important;
+}
+
+/* Floating name animation */
+.floating-name {
+  pointer-events: none;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Video thumbnail hover effects */
+.video-thumbnail-container {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.video-thumbnail-container:hover {
+  transform: scale(1.02);
+}
+
+.thumbnail-overlay {
+  transition: background-color 0.3s;
+}
+
+.video-thumbnail-container:hover .thumbnail-overlay {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.video-thumbnail-container:hover .play-button {
+  transform: scale(1.1);
+}
+
+.play-button {
+  transition: transform 0.3s;
+}
+
+/* User avatars */
+.user-avatar, .user-avatar-small {
+  font-weight: bold;
+}
+
+/* Custom scrollbar */
+.comments-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.comments-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.comments-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.comments-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Object fit utilities */
+.object-fit-contain {
+  object-fit: contain !important;
+}
+
+.object-fit-cover {
+  object-fit: cover !important;
+}

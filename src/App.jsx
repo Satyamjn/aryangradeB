@@ -26,57 +26,102 @@ import RefundPolicy from './components/RefundPolicy'
 import ViewallCources from './components/ViewallCources'
 import Coursedetails from './components/Coursedetails'
 import Mocktest from './components/Mocktest'
+import BlogDetails from './components/BlogDetails'
+import ProtectedRoute from './components/ProtectedRoute'
+import PublicRoute from './components/PublicRoute'
+import VideoComponent from './components/VideoComponent'
 
 const App = () => {
   return (
     <div
       className="containerBody is-wrapper clearfix"
-
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+      }}
     >
       <Header />
-      {/* 🔥 YE ZAROORI HAI */}
+     
       <ToastContainer
         position="top-center"
 
       />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/popularCourses" element={<PopularCourses />} />
-        <Route path="/Stockmarketcourses" element={<Stockmarketcourses />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/viewlist" element={<ViewallCources />} />
+      <div style={{ flex: 1 }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blogdetails" element={<BlogDetails />} />
+
+
+
+          <Route path="/popularCourses" element={<PopularCourses />} />
+          <Route path="/Stockmarketcourses" element={<Stockmarketcourses />} />
+
+          <Route path="/viewlist" element={<ViewallCources />} />
+          <Route path="/videotour" element={<VideoComponent  />} />
 
 
 
 
-        <Route path='/details' element={<Details />} />
+          <Route path='/details' element={<Details />} />
 
-        <Route path='/Membership' element={<Membership />} />
-        <Route path='/hindicources' element={<Hindicources />} />
-        <Route path='/profile' element={<Profile />} />
-        <Route path='/aboutus' element={<AboutUs />} />
-        <Route path='/coursedetails' element={<Coursedetails />} />
-        <Route path='/mocktests' element={<Mocktest />} />
+          <Route path='/Membership' element={<Membership />} />
+          <Route path='/hindicources' element={<Hindicources />} />
 
-
-
-
-        <Route path='/termsofuse' element={<TermsOfUse />} />
-        <Route path='/privacypolicy' element={<PrivacyPolicy />} />
-        <Route path='/faqs' element={<FAQs />} />
-        <Route path='/contactus' element={<ContactUs />} />
-        <Route path='/refundpolicy' element={<RefundPolicy />} />
+          <Route path='/aboutus' element={<AboutUs />} />
+          <Route path='/coursedetails' element={<Coursedetails />} />
+          <Route path='/mocktests' element={<Mocktest />} />
 
 
 
 
-        <Route path='/login' element={<Login />} />
+          <Route path='/termsofuse' element={<TermsOfUse />} />
+          <Route path='/privacypolicy' element={<PrivacyPolicy />} />
+          <Route path='/faqs' element={<FAQs />} />
+          <Route path='/contactus' element={<ContactUs />} />
+          <Route path='/refundpolicy' element={<RefundPolicy />} />
 
 
 
 
-      </Routes>
+
+
+
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute>
+                <Checkout />
+              </ProtectedRoute>
+            }
+          />
+
+
+          <Route
+            path="/login"
+            element={
+              <PublicRoute>
+                <Login />
+              </PublicRoute>
+            }
+          />
+
+
+
+
+
+        </Routes>
+      </div>
       <WebFooter />
     </div>
   )

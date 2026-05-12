@@ -5,8 +5,11 @@ import React, { useState, useRef, useEffect } from "react";
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const Login = () => {
+    const { fetchCartCount } = useCart();
+
     const [showOtp, setShowOtp] = useState(false);
     const [dummyOtp, setDummyOtp] = useState("");
     const [enteredOtp, setEnteredOtp] = useState(["", "", "", "", "", ""]);
@@ -33,25 +36,48 @@ const navigate = useNavigate();
         return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
     };
 
-    // Generate Dummy OTP
-    const sendOtp = () => {
-        if (!mobileNumber || mobileNumber.length !== 10) {
-          toast.error("Please enter a valid 10-digit mobile number");
+    
+const sendOtp = async () => {
+  if (!mobileNumber || mobileNumber.length !== 10) {
+    toast.error("Please enter a valid 10-digit mobile number");
+    return;
+  }
 
-            return;
-        }
+  try {
+    setIsLoading(true);
 
-        setIsLoading(true);
-        // Simulate API call delay
-        setTimeout(() => {
-            const otp = Math.floor(100000 + Math.random() * 900000).toString();
-            setDummyOtp(otp);
-            setShowOtp(true);
-            setIsLoading(false);
-            setTimer(300); // Reset timer
-            setEnteredOtp(["", "", "", "", "", ""]); // Reset OTP fields
-        }, 800);
-    };
+    const res = await fetch(
+      "http://157.66.191.24:3031/api/website/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          mobileNumber: mobileNumber,
+        }),
+      }
+    );
+
+    const data = await res.json();
+
+    if (data.result) {
+      toast.success(data.msg);
+
+      setDummyOtp(data.data.otp); // 👈 DEV MODE me OTP dikhane ke liye
+      setShowOtp(true);
+      setTimer(300);
+      setEnteredOtp(["", "", "", "", "", ""]);
+    } else {
+      toast.error(data.msg || "OTP sending failed");
+    }
+  } catch (error) {
+    toast.error("Server error. Please try again");
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
     const handleOtpChange = (value, index) => {
         if (!/^[0-9]?$/.test(value)) return;
@@ -71,19 +97,55 @@ const navigate = useNavigate();
         }
     };
 
-const verifyOtp = () => {
-  if (enteredOtp.join("") === dummyOtp) {
-    localStorage.setItem("token", "dummy_jwt_token_123456");
+const verifyOtp = async () => {
+  const otpValue = enteredOtp.join("");
 
-    toast.success(" Login successfull 🎉");
+  if (otpValue.length !== 6) {
+    toast.error("Please enter valid OTP");
+    return;
+  }
 
-    setTimeout(() => {
-      navigate("/");   // 👈 HOME PAGE
-    }, 1200);
-  } else {
-    toast.error("Invalid OTP. Please try again ❌");
+  try {
+    setIsLoading(true);
+
+    const res = await fetch(
+      "http://157.66.191.24:3031/api/website/Verify_Otp",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          mobileNumber: mobileNumber,
+          otp: otpValue,
+        }),
+      }
+    );
+
+    const data = await res.json();
+
+    if (data.result) {
+      toast.success("Login successful 🎉");
+
+      // ✅ JWT TOKEN SAVE
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user_image", data.user_image);
+
+      localStorage.setItem("user", JSON.stringify(data.data));
+ fetchCartCount(); 
+      setTimeout(() => {
+        navigate("/");
+      }, 1200);
+    } else {
+      toast.error(data.msg || "Invalid OTP");
+    }
+  } catch (error) {
+    toast.error("OTP verification failed");
+  } finally {
+    setIsLoading(false);
   }
 };
+ 
  
 
     // Handle key press for OTP inputs
